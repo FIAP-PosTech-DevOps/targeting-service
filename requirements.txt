@@ -6,3 +6,14 @@ python-dotenv==1.2.4
 requests==2.34.2
 # Dependência do requests; fixada na versão que corrige o GHSA-6q48-6c7w-9gw2.
 certifi==2026.10.19
+
+# OpenTelemetry (Fase 4). Instrumentação automática via `opentelemetry-instrument`
+# (Dockerfile): spans de Flask/requests/psycopg2/boto3 sem mudar o código, e
+# exportação OTLP/HTTP para o OpenTelemetry Collector do cluster. Versões do
+# pacote "contrib" (0.67b2) e do SDK (1.46.2) andam juntas: troque as duas.
+opentelemetry-distro==0.67b2
+opentelemetry-exporter-otlp-proto-http==1.46.2
+opentelemetry-instrumentation-flask==0.67b2
+opentelemetry-instrumentation-logging==0.67b2
+opentelemetry-instrumentation-requests==0.67b2
+opentelemetry-instrumentation-psycopg2==0.67b2
